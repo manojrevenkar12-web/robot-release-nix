@@ -16,6 +16,11 @@ def _m(res: dict, comp: str, strat: str, metric: str) -> float | None:
     return None if v is None else v["mean"]
 
 
+def _order(res: dict, comp: str) -> list[tuple[str, str]]:
+    c = res["components"][comp]
+    return [(s, c["labels"][s]) for s in c.get("order", list(c["labels"]))]
+
+
 def _f(v: float | None, fmt: str) -> str:
     return "–" if v is None else format(v, fmt)
 
@@ -25,12 +30,11 @@ def _pct(v: float | None) -> str:
 
 
 def ci_table(res: dict) -> list[str]:
-    c = res["components"]["ci"]
     rows = [
         "| CI strategy | CI compute per commit | PR wait p50 / p90 | nixpkgs-bump PR wait | missed rebuilds per 100 commits | cache hits |",
         "|---|---:|---:|---:|---:|---:|",
     ]
-    for s, label in c["labels"].items():
+    for s, label in _order(res, "ci"):
         b = "**" if s == "platform" else ""
         rows.append(
             f"| {b}{label}{b} | {_f(_m(res, 'ci', s, 'compute_min_per_commit'), '.0f')} min "
@@ -43,12 +47,11 @@ def ci_table(res: dict) -> list[str]:
 
 
 def rollout_table(res: dict) -> list[str]:
-    c = res["components"]["rollout"]
     rows = [
         "| Rollout strategy | robot-hours lost per bad release | bad releases that reached every robot they break | hours to full rollout (good release) |",
         "|---|---:|---:|---:|",
     ]
-    for s, label in c["labels"].items():
+    for s, label in _order(res, "rollout"):
         b = "**" if s == "platform" else ""
         rows.append(
             f"| {b}{label}{b} | {_f(_m(res, 'rollout', s, 'robot_hours_lost_per_bad_release'), '.1f')} "
@@ -59,12 +62,11 @@ def rollout_table(res: dict) -> list[str]:
 
 
 def triage_table(res: dict) -> list[str]:
-    c = res["components"]["triage"]
     rows = [
         "| Triage strategy | reaches the right owner | failure class right | engineer minutes per failure | useless retries per 100 |",
         "|---|---:|---:|---:|---:|",
     ]
-    for s, label in c["labels"].items():
+    for s, label in _order(res, "triage"):
         b = "**" if s == "platform" else ""
         rows.append(
             f"| {b}{label}{b} | {_pct(_m(res, 'triage', s, 'right_owner_share'))} "
@@ -121,8 +123,7 @@ def headline(dev: dict, held: dict | None) -> list[str]:
 
 def chart(dev: dict, path: Path) -> None:
     """Horizontal bars: CI compute minutes per commit, one hue, direct labels."""
-    c = dev["components"]["ci"]
-    items = [(c["labels"][s], _m(dev, "ci", s, "compute_min_per_commit"), s == "platform") for s in c["labels"]]
+    items = [(label, _m(dev, "ci", s, "compute_min_per_commit"), s == "platform") for s, label in _order(dev, "ci")]
     w, left, bar, gap, top = 760, 330, 22, 14, 44
     h = top + len(items) * (bar + gap) + 30
     vmax = max(v for _, v, _ in items)

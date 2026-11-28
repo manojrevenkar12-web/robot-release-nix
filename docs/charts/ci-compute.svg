@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" font-family="Inter, -apple-system, Segoe UI, sans-serif">
+<rect width="760" height="290" fill="#ffffff"/>
+<text x="16" y="26" font-size="15" font-weight="600" fill="#1b2430">CI compute per commit (minutes, PR + merge run, simulated monorepo, mean of 5 seeds)</text>
+<text x="320" y="59.4" font-size="12.5" text-anchor="end" fill="#3a4350">Build everything</text>
+<rect x="330" y="44" width="360.0" height="22" rx="4" fill="#9bb3d3"/>
+<text x="698.0" y="59.4" font-size="12.5" fill="#1b2430">723</text>
+<text x="320" y="95.4" font-size="12.5" text-anchor="end" fill="#3a4350">Path-based (changed dirs + declared dependents)</text>
+<rect x="330" y="80" width="53.7" height="22" rx="4" fill="#9bb3d3"/>
+<text x="391.7" y="95.4" font-size="12.5" fill="#1b2430">108</text>
+<text x="320" y="131.4" font-size="12.5" text-anchor="end" fill="#3a4350">Nix, src = ./. (unfiltered)</text>
+<rect x="330" y="116" width="103.3" height="22" rx="4" fill="#9bb3d3"/>
+<text x="441.3" y="131.4" font-size="12.5" fill="#1b2430">207</text>
+<text x="320" y="167.4" font-size="12.5" text-anchor="end" fill="#3a4350">Nix, filtered src, per-runner store only</text>
+<rect x="330" y="152" width="81.5" height="22" rx="4" fill="#9bb3d3"/>
+<text x="419.5" y="167.4" font-size="12.5" fill="#1b2430">164</text>
+<text x="320" y="203.4" font-size="12.5" text-anchor="end" fill="#3a4350">Nix, filtered src, shared binary cache</text>
+<rect x="330" y="188" width="26.0" height="22" rx="4" fill="#9bb3d3"/>
+<text x="364.0" y="203.4" font-size="12.5" fill="#1b2430">52</text>
+<text x="320" y="239.4" font-size="12.5" text-anchor="end" fill="#3a4350">Platform: filtered src + split tests + shared cache + staging lane</text>
+<rect x="330" y="224" width="23.5" height="22" rx="4" fill="#1f5fae"/>
+<text x="361.5" y="239.4" font-size="12.5" fill="#1b2430">47</text>
+<line x1="330" y1="38" x2="330" y2="264" stroke="#c8ced6"/>
+</svg>

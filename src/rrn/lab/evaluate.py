@@ -39,6 +39,7 @@ def run(name: str, seeds: list[int] | None = None) -> dict:
         per = {s: [mod.simulate(w[comp], seed, s) for seed in seeds] for s in mod.STRATEGIES}
         result["components"][comp] = {
             "labels": mod.LABELS,
+            "order": list(mod.STRATEGIES),
             "strategies": {s: _agg(rows) for s, rows in per.items()},
         }
     return result
