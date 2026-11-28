@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rr-mission"
+version = "1.0.3"
+description = "Mission queue that drives navigation"
+requires-python = ">=3.11"
+dependencies = ["rr-nav", "rr-msgs"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+rr-mission = "rr_mission.cli:main"

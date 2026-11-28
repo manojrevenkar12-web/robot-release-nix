@@ -1,0 +1,10 @@
+result
+result-*
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+affected.json
+nix-ci.json
+fleet-agent-image
+packages/rr-safety/rr-safety-check

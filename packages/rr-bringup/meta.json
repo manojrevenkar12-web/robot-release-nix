@@ -1,0 +1,9 @@
+{
+  "name": "rr-bringup",
+  "kind": "script",
+  "version": "1.2.0",
+  "deps": [],
+  "risk": "platform",
+  "owners": ["@robot-integration"],
+  "description": "On-robot bring-up check used by field engineers and the rollout agent"
+}

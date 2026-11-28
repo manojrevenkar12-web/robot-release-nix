@@ -1,0 +1,9 @@
+{
+  "name": "rr-controller",
+  "kind": "python",
+  "version": "1.4.0",
+  "deps": ["rr-geometry", "rr-msgs"],
+  "risk": "nav",
+  "owners": ["@navigation"],
+  "description": "Pure-pursuit path follower"
+}

@@ -1,0 +1,18 @@
+# Demo fleet inventory for `rrn rollout-plan`. Not real customer data.
+sites:
+  plant-a: {aisle: wide}
+  plant-c: {aisle: wide}
+  dc-b: {aisle: narrow}
+robots:
+  - {id: car-a-01, site: plant-a, model: carrier, hw_rev: A}
+  - {id: car-a-02, site: plant-a, model: carrier, hw_rev: A}
+  - {id: car-a-03, site: plant-a, model: carrier, hw_rev: B}
+  - {id: car-a-04, site: plant-a, model: carrier, hw_rev: B}
+  - {id: car-c-01, site: plant-c, model: carrier, hw_rev: B}
+  - {id: car-c-02, site: plant-c, model: carrier, hw_rev: B}
+  - {id: car-c-03, site: plant-c, model: carrier, hw_rev: B}
+  - {id: pik-b-01, site: dc-b, model: picker, hw_rev: A}
+  - {id: pik-b-02, site: dc-b, model: picker, hw_rev: A}
+  - {id: pik-b-03, site: dc-b, model: picker, hw_rev: B}
+  - {id: pik-b-04, site: dc-b, model: picker, hw_rev: B}
+  - {id: car-b-01, site: dc-b, model: carrier, hw_rev: B}

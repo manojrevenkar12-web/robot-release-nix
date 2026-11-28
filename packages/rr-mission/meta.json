@@ -1,0 +1,9 @@
+{
+  "name": "rr-mission",
+  "kind": "python",
+  "version": "1.0.3",
+  "deps": ["rr-nav", "rr-msgs"],
+  "risk": "platform",
+  "owners": ["@fleet-integration"],
+  "description": "Mission queue that drives navigation"
+}

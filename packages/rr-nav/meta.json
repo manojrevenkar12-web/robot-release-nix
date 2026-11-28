@@ -1,0 +1,9 @@
+{
+  "name": "rr-nav",
+  "kind": "python",
+  "version": "3.2.0",
+  "deps": ["rr-planner", "rr-controller"],
+  "risk": "nav",
+  "owners": ["@navigation"],
+  "description": "Navigation server with a health endpoint"
+}

@@ -1,0 +1,12 @@
+# How CI decides what to build. Read by `rrn affected`.
+system: x86_64-linux
+drv_attr: legacyPackages.x86_64-linux.rrDrvPaths
+# Test derivations ("<pkg>-tests"), split out so a test edit rebuilds only that.
+test_attr: legacyPackages.x86_64-linux.rrTestDrvPaths
+host_attr: legacyPackages.x86_64-linux.hostDrvPaths
+meta_attr: legacyPackages.x86_64-linux.rrMeta
+# If more than this share of packages changed and flake.lock changed, the
+# change is a nixpkgs bump: build it on the staging lane, not in the PR.
+mass_rebuild_fraction: 0.6
+# Files whose change can alter how every package is built.
+global_inputs: ["flake.nix", "flake.lock", "nix/packages.nix", "nix/lib/default.nix"]

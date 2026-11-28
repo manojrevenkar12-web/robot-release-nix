@@ -1,0 +1,18 @@
+# What the build-triage agent may do per failure class. The model writes the
+# explanation; this table decides the action. Nothing outside it is allowed.
+retry_budget: 1
+classes:
+  hash-mismatch:      {action: page-owner, hint: "Fixed-output hash changed: update the hash to the 'got' value after checking the upstream release is genuine."}
+  missing-dependency: {action: page-owner, hint: "Add the package to deps in its meta.json (python) or to the build inputs."}
+  sandbox-network:    {action: page-owner, hint: "Builds have no network. Move the download into a fixed-output fetcher with a pinned hash."}
+  test-failure:       {action: page-owner, hint: "A test failed deterministically; see the first FAILED line."}
+  flaky-test:         {action: retry, hint: "Known flaky test (quarantine list): retried once; owner gets a weekly digest."}
+  eval-error:         {action: page-owner, hint: "Evaluation failed before any build: an attribute or option is wrong."}
+  oom-killed:         {action: page-infra, hint: "Builder was killed for memory: move to a big-parallel runner or cap NIX_BUILD_CORES."}
+  disk-full:          {action: page-infra, hint: "Runner disk full: garbage-collect the store or resize the runner."}
+  substituter-timeout: {action: retry, hint: "Binary cache timed out: transient, retried once."}
+  unknown:            {action: page-owner, hint: "No known signature: a person reads the log."}
+# Tests allowed an automatic retry. Everything else that fails is a real failure.
+quarantined_tests:
+  - tests/test_rr_nav.py::test_health_endpoint_reflects_fault
+  - tests/test_rr_mission.py::test_http_health_unreachable

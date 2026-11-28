@@ -1,0 +1,65 @@
+# Hidden truth of the simulated world (dev). Only src/rrn/lab may read this.
+seeds: [11, 12, 13, 14, 15]
+
+ci:
+  packages: 60
+  layers: 6
+  dep_probability: 0.12          # chance a package depends on one from a lower layer
+  undeclared_edge_rate: 0.15     # true deps missing from the hand-kept dependents map
+  heavy_share: 0.1               # C++-like packages
+  build_minutes: {median: 2.5, sigma: 0.8, heavy_median: 14}
+  runners: 4
+  eval_minutes: 0.6              # two nix evaluations per run
+  commits: 400
+  mix:                           # what a commit touches
+    src: 0.55
+    tests: 0.10
+    docs: 0.12
+    meta_owner: 0.04
+    build_lib: 0.04              # nix/lib or packages.nix
+    lock_bump: 0.03              # nixpkgs update
+    revert: 0.06
+    multi_src: 0.06
+  build_lib_changes_outputs: 0.3 # share of build-lib edits that change every derivation
+
+rollout:
+  sites:
+    - {name: plant-a, aisle: wide, robots: 12, carrier_share: 1.0}
+    - {name: plant-b, aisle: wide, robots: 10, carrier_share: 0.8}
+    - {name: plant-c, aisle: wide, robots: 6, carrier_share: 1.0}
+    - {name: dc-a, aisle: narrow, robots: 10, carrier_share: 0.2}
+    - {name: dc-b, aisle: narrow, robots: 8, carrier_share: 0.0}
+    - {name: dc-c, aisle: wide, robots: 6, carrier_share: 0.5}
+  hw_rev_b_share: 0.4
+  releases: 60
+  touch_probability: {safety: 0.12, nav: 0.45, perception: 0.25, platform: 0.4, data: 0.25}
+  defect_base: 0.04
+  defect_add: {safety: 0.15, nav: 0.12, perception: 0.08, platform: 0.03, data: 0.05}
+  scope_mix: {all: 0.35, model: 0.25, hw_rev: 0.25, aisle: 0.15}
+  latent_share: 0.5              # defects that only show as mission failures, not on /healthz
+  latent_detect_tau_h: 3.0       # robot-hours of exposure for a ~63% chance to notice
+  manual_detect_h: {health: 0.5, latent: 8.0}
+  manual_rollback_h: 2.0         # re-image by a technician, per robot (without generations)
+  techs_per_site: 2
+  auto_rollback_h: 0.1
+  canary_random_robots: 1
+
+triage:
+  failures: 600
+  mix:
+    hash-mismatch: 0.08
+    missing-dependency: 0.14
+    sandbox-network: 0.07
+    test-failure: 0.22
+    flaky-test: 0.14
+    eval-error: 0.07
+    oom-killed: 0.06
+    disk-full: 0.04
+    substituter-timeout: 0.18
+  dependency_failure_share: 0.35 # failure is inside a dependency of the job's top-level target
+  quarantine_known_share: 0.7    # flaky tests that are on the quarantine list
+  noise_lines: [20, 80]
+  wording: {new: 0.7, old: 0.3}  # Nix error wording
+  variants: [a, b]
+  retry_minutes: 9
+  human_triage_minutes: {right_owner: 6, wrong_owner: 25}

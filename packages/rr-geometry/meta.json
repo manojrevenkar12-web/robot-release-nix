@@ -1,0 +1,9 @@
+{
+  "name": "rr-geometry",
+  "kind": "python",
+  "version": "1.1.2",
+  "deps": ["rr-msgs"],
+  "risk": "nav",
+  "owners": ["@robot-core"],
+  "description": "2D rigid transforms and angle helpers"
+}

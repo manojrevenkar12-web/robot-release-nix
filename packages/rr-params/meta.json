@@ -1,0 +1,9 @@
+{
+  "name": "rr-params",
+  "kind": "data",
+  "version": "2026.11.2",
+  "deps": ["rr-safety"],
+  "risk": "safety",
+  "owners": ["@safety", "@robot-integration"],
+  "description": "Per-model safety-field and navigation parameters, validated at build time"
+}

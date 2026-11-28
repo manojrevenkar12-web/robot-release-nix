@@ -1,0 +1,9 @@
+{
+  "name": "rr-msgs",
+  "kind": "python",
+  "version": "1.3.0",
+  "deps": [],
+  "risk": "nav",
+  "owners": ["@robot-core"],
+  "description": "Message types shared by the robot stack"
+}

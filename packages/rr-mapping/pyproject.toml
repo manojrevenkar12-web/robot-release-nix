@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rr-mapping"
+version = "0.9.4"
+description = "Occupancy grids and obstacle inflation"
+requires-python = ">=3.11"
+dependencies = ["rr-geometry"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,26 @@
+# Staged fleet rollout. Read by `rrn rollout-plan` and by the lab's platform
+# strategy (same file, so what is measured is what would run).
+canary:
+  # One canary per distinct combination of these robot attributes, so a
+  # defect that only shows on one model, hardware revision or aisle type
+  # meets a canary before it meets the fleet.
+  cover: [model, hw_rev, aisle]
+  max_robots: 10
+waves:
+  - {name: canary, share: 0.0}
+  - {name: half, share: 0.5}
+  - {name: rest, share: 1.0}
+soak_hours:
+  # Soak per wave, by the riskiest package class the closure diff touches.
+  safety: 6
+  nav: 6
+  perception: 4
+  platform: 2
+  data: 2
+  tooling: 1
+gates:
+  health_window_s: 60
+  required_ok: 3
+  # Mission success rate on canaries may drop at most this much versus the
+  # fleet's last 7 days before the wave is stopped and rolled back.
+  max_mission_success_drop: 0.03

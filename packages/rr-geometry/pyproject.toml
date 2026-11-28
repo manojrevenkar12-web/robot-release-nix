@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rr-geometry"
+version = "1.1.2"
+description = "2D rigid transforms and angle helpers"
+requires-python = ">=3.11"
+dependencies = ["rr-msgs"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,9 @@
+{
+  "name": "fleet-agent",
+  "kind": "go",
+  "version": "0.6.0",
+  "deps": [],
+  "risk": "platform",
+  "owners": ["@devops"],
+  "description": "On-robot agent: health endpoint and NixOS release apply with automatic rollback"
+}

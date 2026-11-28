@@ -1,0 +1,48 @@
+# The same pipeline for GitLab runners (the GitHub Actions workflow is the one
+# that runs for this repository). Uses the official Nix image.
+stages: [check, build, test]
+
+default:
+  image: nixos/nix:latest
+  before_script:
+    - echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
+
+variables:
+  GIT_DEPTH: "2"
+
+python:
+  stage: check
+  image: python:3.12-slim
+  before_script: []
+  script:
+    - pip install -e . pytest ruff
+    - ruff check . && ruff format --check .
+    - rrn check-meta
+    - pytest -q -m "not nix"
+    - rrn lab check
+
+flake-check:
+  stage: check
+  script:
+    - nix flake check --no-build
+    - nix develop -c pytest -q -m nix
+
+affected:
+  stage: build
+  script:
+    - nix develop -c scripts/ci-affected.sh "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-HEAD~1}"
+  artifacts:
+    paths: [affected.json]
+
+images:
+  stage: build
+  script:
+    - nix develop -c scripts/closure-report.sh nix-ci.json
+  artifacts:
+    paths: [nix-ci.json]
+
+vm-test:
+  stage: test
+  tags: [kvm]
+  script:
+    - nix build -L .#checks.x86_64-linux.robot-vm

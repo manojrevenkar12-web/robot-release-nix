@@ -1,0 +1,9 @@
+{
+  "name": "rr-planner",
+  "kind": "python",
+  "version": "2.0.1",
+  "deps": ["rr-mapping", "rr-msgs"],
+  "risk": "nav",
+  "owners": ["@navigation"],
+  "description": "A* global planner on occupancy grids"
+}

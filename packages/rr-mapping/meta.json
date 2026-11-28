@@ -1,0 +1,9 @@
+{
+  "name": "rr-mapping",
+  "kind": "python",
+  "version": "0.9.4",
+  "deps": ["rr-geometry"],
+  "risk": "perception",
+  "owners": ["@perception"],
+  "description": "Occupancy grids and obstacle inflation"
+}

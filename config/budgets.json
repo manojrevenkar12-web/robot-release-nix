@@ -1,0 +1,5 @@
+{
+  "comment": "Closure budgets for robot images in MiB. Set from the measured size plus about 10% headroom.",
+  "carrier": 2600,
+  "picker": 2600
+}

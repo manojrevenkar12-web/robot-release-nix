@@ -1,0 +1,9 @@
+{
+  "name": "rr-safety",
+  "kind": "c",
+  "version": "2.3.0",
+  "deps": [],
+  "risk": "safety",
+  "owners": ["@safety"],
+  "description": "Checks that a protective-field config can stop the robot in time"
+}

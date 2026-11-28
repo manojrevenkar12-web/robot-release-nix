@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# rr-bringup-check: one-shot health summary of the robot stack.
+# Exit 0 when every unit is active and navigation reports healthy.
+set -euo pipefail
+
+nav_url="${RR_NAV_URL:-http://127.0.0.1:8701/healthz}"
+units=(rr-safety-check.service rr-nav.service rr-mission.service fleet-agent.service)
+failed=0
+
+for unit in "${units[@]}"; do
+  if systemctl is-active --quiet "$unit"; then
+    printf '%-26s active\n' "$unit"
+  else
+    printf '%-26s %s\n' "$unit" "$(systemctl is-active "$unit" || true)"
+    failed=1
+  fi
+done
+
+if body="$(curl -fsS --max-time 3 "$nav_url" 2>/dev/null)"; then
+  printf '%-26s %s\n' "nav health" "$body"
+else
+  printf '%-26s unreachable or failing\n' "nav health"
+  failed=1
+fi
+
+printf 'release %s\n' "$(cat /etc/robot-release 2>/dev/null || echo unknown)"
+exit "$failed"

@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rr-planner"
+version = "2.0.1"
+description = "A* global planner on occupancy grids"
+requires-python = ">=3.11"
+dependencies = ["rr-mapping", "rr-msgs"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

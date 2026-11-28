@@ -1,0 +1,66 @@
+# Held-out world: written before the first held-out run and not tuned after.
+# Different seeds, a messier monorepo, a different fleet and log wording the
+# triage rules were not written against (variant c).
+seeds: [101, 102, 103, 104, 105]
+
+ci:
+  packages: 90
+  layers: 8
+  dep_probability: 0.09
+  undeclared_edge_rate: 0.25
+  heavy_share: 0.15
+  build_minutes: {median: 3.0, sigma: 0.9, heavy_median: 18}
+  runners: 6
+  eval_minutes: 0.9
+  commits: 400
+  mix:
+    src: 0.50
+    tests: 0.12
+    docs: 0.10
+    meta_owner: 0.04
+    build_lib: 0.05
+    lock_bump: 0.05
+    revert: 0.08
+    multi_src: 0.06
+  build_lib_changes_outputs: 0.4
+
+rollout:
+  sites:
+    - {name: plant-d, aisle: wide, robots: 20, carrier_share: 0.9}
+    - {name: plant-e, aisle: narrow, robots: 8, carrier_share: 0.6}
+    - {name: dc-d, aisle: narrow, robots: 14, carrier_share: 0.1}
+    - {name: dc-e, aisle: wide, robots: 12, carrier_share: 0.3}
+    - {name: dc-f, aisle: narrow, robots: 6, carrier_share: 0.0}
+  hw_rev_b_share: 0.25
+  releases: 60
+  touch_probability: {safety: 0.1, nav: 0.5, perception: 0.3, platform: 0.35, data: 0.3}
+  defect_base: 0.05
+  defect_add: {safety: 0.12, nav: 0.15, perception: 0.1, platform: 0.05, data: 0.04}
+  scope_mix: {all: 0.25, model: 0.25, hw_rev: 0.3, aisle: 0.2}
+  latent_share: 0.6
+  latent_detect_tau_h: 4.0
+  manual_detect_h: {health: 0.75, latent: 10.0}
+  manual_rollback_h: 2.5
+  techs_per_site: 2
+  auto_rollback_h: 0.1
+  canary_random_robots: 1
+
+triage:
+  failures: 600
+  mix:
+    hash-mismatch: 0.06
+    missing-dependency: 0.16
+    sandbox-network: 0.08
+    test-failure: 0.2
+    flaky-test: 0.16
+    eval-error: 0.06
+    oom-killed: 0.08
+    disk-full: 0.04
+    substituter-timeout: 0.16
+  dependency_failure_share: 0.45
+  quarantine_known_share: 0.6
+  noise_lines: [40, 140]
+  wording: {new: 0.5, old: 0.5}
+  variants: [c]
+  retry_minutes: 11
+  human_triage_minutes: {right_owner: 6, wrong_owner: 25}
