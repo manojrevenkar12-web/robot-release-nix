@@ -41,6 +41,9 @@ func TestHealthyReleaseIsApplied(t *testing.T) {
 	if res.Outcome.ExitCode() != 0 {
 		t.Fatal("applied must exit 0")
 	}
+	if res.Finished.IsZero() || res.Finished.Before(res.Started) {
+		t.Fatalf("finished time not recorded: %+v", res)
+	}
 }
 
 func TestUnhealthyReleaseRollsBack(t *testing.T) {

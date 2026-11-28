@@ -81,8 +81,13 @@ type Result struct {
 // Apply switches to target, soaks it against the health check and rolls back
 // to the previous system if it never reaches RequiredOK healthy checks in a row.
 func Apply(ctx context.Context, sw Switcher, healthy func(context.Context) error, target string, opt Options) Result {
+	res := apply(ctx, sw, healthy, target, opt)
+	res.Finished = time.Now().UTC()
+	return res
+}
+
+func apply(ctx context.Context, sw Switcher, healthy func(context.Context) error, target string, opt Options) Result {
 	res := Result{To: target, Started: time.Now().UTC()}
-	defer func() { res.Finished = time.Now().UTC() }()
 	if opt.RequiredOK < 1 {
 		opt.RequiredOK = 1
 	}
