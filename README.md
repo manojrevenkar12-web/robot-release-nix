@@ -61,6 +61,8 @@ Everything that needs a fleet, a big monorepo or months of CI history is measure
 | carrier | 1172 MiB | 566 | 1300 MiB |
 | picker | 1172 MiB | 566 | 1300 MiB |
 
+NixOS VM test (robot + controller VMs, 5 subtests, 61 s): bad release rolled back after 25 failed health checks in 25 s (exit 3); good release kept, healthy within 5 s.
+
 <!-- lab:end -->
 
 **Reading the numbers.** In CI, filtered sources plus a shared binary cache give most of the saving; splitting tests out and building nixpkgs bumps ahead mainly shorten the wait on pull requests. Path-based CI is cheap but ships packages built against stale dependencies, because its dependents map misses edges. In rollouts, automatic NixOS rollback plus any staged rollout removes almost all the damage. Coverage canaries and risk-based soak add a little more safety and cost about four extra hours per good release, so the soak table in `config/rollout.yaml` is a trade-off a team should tune. In triage, the gain comes from routing: finding the derivation that really failed and its owner.

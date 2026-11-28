@@ -165,6 +165,13 @@ def build(dev: dict, held: dict | None, nix: dict | None) -> str:
         for h in nix.get("closures", []):
             lines.append(f"| {h['host']} | {h['closure_mib']} MiB | {h['store_paths']} | {h['budget_mib']} MiB |")
         lines.append("")
+        vm = nix.get("vm_test")
+        if vm:
+            lines.append(
+                f"NixOS VM test (robot + controller VMs, {vm['subtests']} subtests, {vm['script_seconds']} s): "
+                f"bad release {vm['bad_release']}; good release {vm['good_release']}."
+            )
+            lines.append("")
     lines += [END]
     return "\n".join(lines)
 

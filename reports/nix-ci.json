@@ -1,7 +1,23 @@
 {
-  "source": "scripts/closure-report.sh in GitHub Actions run 46157751214 (nixpkgs 5b31ff9, nixos-26.05)",
+  "source": "Copied from GitHub Actions logs: closure-report.sh in run 46157751214, NixOS VM test in the run for be94dce (nixpkgs 5b31ff9, nixos-26.05)",
   "closures": [
-    {"host": "carrier", "closure_mib": 1172, "store_paths": 566, "budget_mib": 1300},
-    {"host": "picker", "closure_mib": 1172, "store_paths": 566, "budget_mib": 1300}
-  ]
+    {
+      "host": "carrier",
+      "closure_mib": 1172,
+      "store_paths": 566,
+      "budget_mib": 1300
+    },
+    {
+      "host": "picker",
+      "closure_mib": 1172,
+      "store_paths": 566,
+      "budget_mib": 1300
+    }
+  ],
+  "vm_test": {
+    "subtests": 5,
+    "script_seconds": 61,
+    "bad_release": "rolled back after 25 failed health checks in 25 s (exit 3)",
+    "good_release": "kept, healthy within 5 s"
+  }
 }
