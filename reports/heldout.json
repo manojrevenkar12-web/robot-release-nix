@@ -1,0 +1,541 @@
+{
+  "components": {
+    "ci": {
+      "labels": {
+        "build-all": "Build everything",
+        "nix-filtered-local-cache": "Nix, filtered src, per-runner store only",
+        "nix-filtered-shared-cache": "Nix, filtered src, shared binary cache",
+        "nix-unfiltered-src": "Nix, src = ./. (unfiltered)",
+        "path-based": "Path-based (changed dirs + declared dependents)",
+        "platform": "Platform: filtered src + split tests + shared cache + staging lane"
+      },
+      "order": [
+        "build-all",
+        "path-based",
+        "nix-unfiltered-src",
+        "nix-filtered-local-cache",
+        "nix-filtered-shared-cache",
+        "platform"
+      ],
+      "strategies": {
+        "build-all": {
+          "background_min_per_commit": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "cache_hit_rate": null,
+          "compute_min_per_commit": {
+            "max": 1631.2439894705717,
+            "mean": 1559.864181462325,
+            "min": 1362.210960436873
+          },
+          "lock_bump_pr_wall": {
+            "max": 168.0947033635771,
+            "mean": 136.9980801285987,
+            "min": 115.8068674957357
+          },
+          "missed_rebuilds_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "pr_wall_p50": {
+            "max": 168.0947033635771,
+            "mean": 136.9980801285987,
+            "min": 115.8068674957357
+          },
+          "pr_wall_p90": {
+            "max": 168.0947033635771,
+            "mean": 136.9980801285987,
+            "min": 115.8068674957357
+          },
+          "stale_commit_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "stale_packages_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        },
+        "nix-filtered-local-cache": {
+          "background_min_per_commit": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "cache_hit_rate": {
+            "max": 0.6448194444444444,
+            "mean": 0.622875,
+            "min": 0.5976111111111111
+          },
+          "compute_min_per_commit": {
+            "max": 665.6534380921521,
+            "mean": 558.5793692323476,
+            "min": 449.72479712830517
+          },
+          "lock_bump_pr_wall": {
+            "max": 161.18848773146692,
+            "mean": 132.44534712989042,
+            "min": 113.95431570371758
+          },
+          "missed_rebuilds_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "pr_wall_p50": {
+            "max": 88.23812807691127,
+            "mean": 81.10631875878991,
+            "min": 69.14254599774566
+          },
+          "pr_wall_p90": {
+            "max": 168.79470336357713,
+            "mean": 133.63472864334702,
+            "min": 110.90909095172414
+          },
+          "stale_commit_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "stale_packages_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        },
+        "nix-filtered-shared-cache": {
+          "background_min_per_commit": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "cache_hit_rate": {
+            "max": 0.9046944444444445,
+            "mean": 0.8979805555555556,
+            "min": 0.8860972222222222
+          },
+          "compute_min_per_commit": {
+            "max": 190.35893490063046,
+            "mean": 150.538174246506,
+            "min": 116.61319495528024
+          },
+          "lock_bump_pr_wall": {
+            "max": 161.18848773146692,
+            "mean": 132.44534712989042,
+            "min": 113.95431570371758
+          },
+          "missed_rebuilds_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "pr_wall_p50": {
+            "max": 53.740564006310095,
+            "mean": 39.114317331892195,
+            "min": 22.848069161033123
+          },
+          "pr_wall_p90": {
+            "max": 146.62708000675514,
+            "mean": 112.48697059412439,
+            "min": 86.4586487117773
+          },
+          "stale_commit_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "stale_packages_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        },
+        "nix-unfiltered-src": {
+          "background_min_per_commit": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "cache_hit_rate": {
+            "max": 0.6619583333333333,
+            "mean": 0.6518083333333334,
+            "min": 0.6444444444444445
+          },
+          "compute_min_per_commit": {
+            "max": 594.7890481784997,
+            "mean": 514.7275451316548,
+            "min": 409.81377282563403
+          },
+          "lock_bump_pr_wall": {
+            "max": 146.6270800067551,
+            "mean": 105.61444664935621,
+            "min": 73.90059517534021
+          },
+          "missed_rebuilds_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "pr_wall_p50": {
+            "max": 146.62708000675514,
+            "mean": 105.61444664935621,
+            "min": 73.90059517534021
+          },
+          "pr_wall_p90": {
+            "max": 146.62708000675514,
+            "mean": 105.61444664935621,
+            "min": 73.90059517534021
+          },
+          "stale_commit_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "stale_packages_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        },
+        "path-based": {
+          "background_min_per_commit": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "cache_hit_rate": null,
+          "compute_min_per_commit": {
+            "max": 342.4534611336073,
+            "mean": 284.90604874469443,
+            "min": 238.7895829002215
+          },
+          "lock_bump_pr_wall": {
+            "max": 168.0947033635771,
+            "mean": 136.9980801285987,
+            "min": 115.8068674957357
+          },
+          "missed_rebuilds_per_100_commits": {
+            "max": 369.0,
+            "mean": 316.05,
+            "min": 265.0
+          },
+          "pr_wall_p50": {
+            "max": 45.91176090637761,
+            "mean": 26.946834600445605,
+            "min": 17.844475873975135
+          },
+          "pr_wall_p90": {
+            "max": 168.0947033635771,
+            "mean": 125.35375283003353,
+            "min": 88.5182287908469
+          },
+          "stale_commit_share": {
+            "max": 0.8475,
+            "mean": 0.8145,
+            "min": 0.795
+          },
+          "stale_packages_per_100_commits": {
+            "max": 1320.75,
+            "mean": 1102.15,
+            "min": 902.25
+          }
+        },
+        "platform": {
+          "background_min_per_commit": {
+            "max": 58.46343617815519,
+            "mean": 38.74106877518776,
+            "min": 25.194217646611136
+          },
+          "cache_hit_rate": {
+            "max": 0.9339305555555556,
+            "mean": 0.9315569444444444,
+            "min": 0.9286736111111111
+          },
+          "compute_min_per_commit": {
+            "max": 178.2679567574825,
+            "mean": 137.63463379134942,
+            "min": 111.18622538414627
+          },
+          "lock_bump_pr_wall": {
+            "max": 0.9,
+            "mean": 0.8999999999999998,
+            "min": 0.8999999999999998
+          },
+          "missed_rebuilds_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "pr_wall_p50": {
+            "max": 20.024931122946516,
+            "mean": 17.137276427095284,
+            "min": 13.426936429144366
+          },
+          "pr_wall_p90": {
+            "max": 101.12190777291397,
+            "mean": 92.81007935198475,
+            "min": 81.14075268037749
+          },
+          "stale_commit_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "stale_packages_per_100_commits": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        }
+      }
+    },
+    "rollout": {
+      "labels": {
+        "big-bang-auto-rollback": "All at once, NixOS generations + health-gate rollback",
+        "big-bang-manual": "All robots at once, manual re-image on failure",
+        "platform": "Platform: coverage canaries + risk-based soak + gates",
+        "staged-by-count": "Staged 1 robot \u2192 25% \u2192 all, fixed 2 h soak"
+      },
+      "order": [
+        "big-bang-manual",
+        "big-bang-auto-rollback",
+        "staged-by-count",
+        "platform"
+      ],
+      "strategies": {
+        "big-bang-auto-rollback": {
+          "bad_reached_all_affected_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0
+          },
+          "bad_releases": {
+            "max": 16.0,
+            "mean": 10.6,
+            "min": 7.0
+          },
+          "hours_to_full_rollout_good": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "robot_hours_lost_per_bad_release": {
+            "max": 324.76363636363635,
+            "mean": 232.27224025974027,
+            "min": 180.06363636363636
+          },
+          "robot_hours_lost_per_release": {
+            "max": 59.54,
+            "mean": 40.14666666666667,
+            "min": 26.008333333333333
+          },
+          "robots": {
+            "max": 60.0,
+            "mean": 60.0,
+            "min": 60.0
+          }
+        },
+        "big-bang-manual": {
+          "bad_reached_all_affected_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0
+          },
+          "bad_releases": {
+            "max": 16.0,
+            "mean": 10.6,
+            "min": 7.0
+          },
+          "hours_to_full_rollout_good": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "robot_hours_lost_per_bad_release": {
+            "max": 677.7954545454545,
+            "mean": 586.1555194805194,
+            "min": 512.25
+          },
+          "robot_hours_lost_per_release": {
+            "max": 146.51666666666668,
+            "mean": 102.52333333333334,
+            "min": 71.525
+          },
+          "robots": {
+            "max": 60.0,
+            "mean": 60.0,
+            "min": 60.0
+          }
+        },
+        "platform": {
+          "bad_reached_all_affected_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          },
+          "bad_releases": {
+            "max": 16.0,
+            "mean": 10.6,
+            "min": 7.0
+          },
+          "hours_to_full_rollout_good": {
+            "max": 8.89795918367347,
+            "mean": 8.419794221950557,
+            "min": 8.181818181818182
+          },
+          "robot_hours_lost_per_bad_release": {
+            "max": 2.2422623598577958,
+            "mean": 1.7681093879148988,
+            "min": 1.3844153385197242
+          },
+          "robot_hours_lost_per_release": {
+            "max": 0.3691774236052598,
+            "mean": 0.30121586214712737,
+            "min": 0.20639929637268833
+          },
+          "robots": {
+            "max": 60.0,
+            "mean": 60.0,
+            "min": 60.0
+          }
+        },
+        "staged-by-count": {
+          "bad_reached_all_affected_share": {
+            "max": 0.18181818181818182,
+            "mean": 0.03636363636363636,
+            "min": 0.0
+          },
+          "bad_releases": {
+            "max": 16.0,
+            "mean": 10.6,
+            "min": 7.0
+          },
+          "hours_to_full_rollout_good": {
+            "max": 4.0,
+            "mean": 4.0,
+            "min": 4.0
+          },
+          "robot_hours_lost_per_bad_release": {
+            "max": 35.1929717769886,
+            "mean": 9.178437480254184,
+            "min": 1.589700756506155
+          },
+          "robot_hours_lost_per_release": {
+            "max": 6.452044825781243,
+            "mean": 1.6344699416054442,
+            "min": 0.21196010086748732
+          },
+          "robots": {
+            "max": 60.0,
+            "mean": 60.0,
+            "min": 60.0
+          }
+        }
+      }
+    },
+    "triage": {
+      "labels": {
+        "keyword-grep": "Keyword grep over the whole log",
+        "platform": "Platform: triage agent (deepest failed drv, ordered signatures, policy table)",
+        "retry-then-job-owner": "Re-run every failed job, then page the job's owner"
+      },
+      "order": [
+        "retry-then-job-owner",
+        "keyword-grep",
+        "platform"
+      ],
+      "strategies": {
+        "keyword-grep": {
+          "class_accuracy": {
+            "max": 0.6333333333333333,
+            "mean": 0.599,
+            "min": 0.565
+          },
+          "minutes_per_failure": {
+            "max": 15.743333333333334,
+            "mean": 15.611333333333334,
+            "min": 15.301666666666666
+          },
+          "pages_per_100_failures": {
+            "max": 86.66666666666667,
+            "mean": 85.4,
+            "min": 83.0
+          },
+          "right_owner_share": {
+            "max": 0.56,
+            "mean": 0.5406666666666667,
+            "min": 0.53
+          },
+          "wasted_retries_per_100": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        },
+        "platform": {
+          "class_accuracy": {
+            "max": 0.735,
+            "mean": 0.7043333333333333,
+            "min": 0.6683333333333333
+          },
+          "minutes_per_failure": {
+            "max": 8.99,
+            "mean": 8.732,
+            "min": 8.596666666666666
+          },
+          "pages_per_100_failures": {
+            "max": 81.0,
+            "mean": 77.46666666666667,
+            "min": 76.33333333333333
+          },
+          "right_owner_share": {
+            "max": 0.9483333333333334,
+            "mean": 0.9386666666666666,
+            "min": 0.93
+          },
+          "wasted_retries_per_100": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0
+          }
+        },
+        "retry-then-job-owner": {
+          "class_accuracy": null,
+          "minutes_per_failure": {
+            "max": 22.691666666666666,
+            "mean": 22.0,
+            "min": 21.148333333333333
+          },
+          "pages_per_100_failures": {
+            "max": 74.0,
+            "mean": 72.5,
+            "min": 71.5
+          },
+          "right_owner_share": {
+            "max": 0.6916666666666667,
+            "mean": 0.65,
+            "min": 0.6183333333333333
+          },
+          "wasted_retries_per_100": {
+            "max": 68.16666666666667,
+            "mean": 67.50000000000001,
+            "min": 66.66666666666667
+          }
+        }
+      }
+    }
+  },
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "world": "heldout"
+}

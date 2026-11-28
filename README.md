@@ -18,11 +18,11 @@ Everything that needs a fleet, a big monorepo or months of CI history is measure
 
 | Measure (platform) | dev (5 seeds) | held-out (run once) |
 |---|---:|---:|
-| CI compute per commit vs building everything | −93% (723 → 47 min) | not run |
-| Missed rebuilds per 100 commits (path-based CI → platform) | 95 → 0 | not run |
-| nixpkgs-bump PR wait | 0.6 min | not run |
-| Robot-hours lost per bad release (big-bang manual → platform) | 345 → 3.1 | not run |
-| Failures reaching the right owner | 94% | not run |
+| CI compute per commit vs building everything | −93% (723 → 47 min) | −91% (1560 → 138 min) |
+| Missed rebuilds per 100 commits (path-based CI → platform) | 95 → 0 | 316 → 0 |
+| nixpkgs-bump PR wait | 0.6 min | 0.9 min |
+| Robot-hours lost per bad release (big-bang manual → platform) | 345 → 3.1 | 586 → 1.8 |
+| Failures reaching the right owner | 94% | 94% |
 
 #### CI on a simulated 60-package monorepo (dev world)
 
@@ -57,6 +57,8 @@ Everything that needs a fleet, a big monorepo or months of CI history is measure
 <!-- lab:end -->
 
 **Reading the numbers.** In CI, filtered sources plus a shared binary cache give most of the saving; splitting tests out and building nixpkgs bumps ahead mainly shorten the wait on pull requests. Path-based CI is cheap but ships packages built against stale dependencies, because its dependents map misses edges. In rollouts, automatic NixOS rollback plus any staged rollout removes almost all the damage. Coverage canaries and risk-based soak add a little more safety and cost about four extra hours per good release, so the soak table in `config/rollout.yaml` is a trade-off a team should tune. In triage, the gain comes from routing: finding the derivation that really failed and its owner.
+
+**Held-out weak spot.** The held-out world uses log wording the triage rules were not written against: `pkg-config: not found` instead of `command not found`, Go proxy lookups that fail with `connection refused`, and new cache-error texts. The failure class was right for 95% of failures on dev but only 70% on held-out. Routing to the right owner held at 94%, because it relies on Nix's own error structure, not on the tool's wording. As AGENTS.md requires, the rules were not changed after the held-out run. The fix is to move those cases into the dev world, add signatures, and write a new held-out world.
 
 ## How the pieces fit
 
