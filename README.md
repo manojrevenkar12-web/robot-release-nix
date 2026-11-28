@@ -54,6 +54,13 @@ Everything that needs a fleet, a big monorepo or months of CI history is measure
 | Keyword grep over the whole log | 53% | 86% | 15.6 | 0 |
 | **Platform: triage agent (deepest failed drv, ordered signatures, policy table)** | 94% | 95% | 8.3 | 0 |
 
+#### Measured on the real flake in GitHub Actions
+
+| Robot image | system closure | store paths | budget |
+|---|---:|---:|---:|
+| carrier | 1172 MiB | 566 | 1300 MiB |
+| picker | 1172 MiB | 566 | 1300 MiB |
+
 <!-- lab:end -->
 
 **Reading the numbers.** In CI, filtered sources plus a shared binary cache give most of the saving; splitting tests out and building nixpkgs bumps ahead mainly shorten the wait on pull requests. Path-based CI is cheap but ships packages built against stale dependencies, because its dependents map misses edges. In rollouts, automatic NixOS rollback plus any staged rollout removes almost all the damage. Coverage canaries and risk-based soak add a little more safety and cost about four extra hours per good release, so the soak table in `config/rollout.yaml` is a trade-off a team should tune. In triage, the gain comes from routing: finding the derivation that really failed and its owner.

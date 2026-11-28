@@ -79,7 +79,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    networking.hostName = lib.mkDefault "robot-${cfg.model}";
+    # Weaker than mkDefault: hosts and the NixOS test harness name the machine.
+    networking.hostName = lib.mkOverride 1100 "robot-${cfg.model}";
     networking.useNetworkd = true;
     systemd.network.wait-online.anyInterface = true;
     networking.firewall = {
