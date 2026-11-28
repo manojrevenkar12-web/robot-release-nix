@@ -12,12 +12,13 @@ pkgs.testers.runNixOSTest {
     robot = { enable = true; model = "carrier"; fleetId = "vm-test"; release = "r1"; };
     virtualisation.memorySize = 1536;
 
+    # A specialisation inherits the parent's settings, so overrides need mkForce.
     specialisation.release-bad.configuration = {
-      robot.release = "r2-bad";
+      robot.release = pkgs.lib.mkForce "r2-bad";
       robot.navFault = true;
     };
     specialisation.release-good.configuration = {
-      robot.release = "r2";
+      robot.release = pkgs.lib.mkForce "r2";
     };
   };
 

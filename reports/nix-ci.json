@@ -1,0 +1,7 @@
+{
+  "source": "scripts/closure-report.sh in GitHub Actions run 46157751214 (nixpkgs 5b31ff9, nixos-26.05)",
+  "closures": [
+    {"host": "carrier", "closure_mib": 1172, "store_paths": 566, "budget_mib": 1300},
+    {"host": "picker", "closure_mib": 1172, "store_paths": 566, "budget_mib": 1300}
+  ]
+}
